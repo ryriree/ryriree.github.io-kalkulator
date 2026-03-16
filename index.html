@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Program Kalkulator</title>
+
+<style>
+
+body{
+    background-color:white;
+    font-family:Arial;
+}
+
+.kalkulator{
+    width:220px;
+    margin:100px auto;
+    padding:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    box-shadow:0px 0px 8px #ccc;
+    text-align:center;
+}
+
+#layar{
+    width:200px;
+    height:40px;
+    margin-bottom:10px;
+    font-size:20px;
+    text-align:right;
+    padding-right:5px;
+}
+
+button{
+    width:45px;
+    height:40px;
+    margin:3px;
+    font-size:16px;
+    border:none;
+    border-radius:5px;
+    background-color:#e8f0ff;
+    cursor:pointer;
+}
+
+button:hover{
+    background-color:#cfdcff;
+}
+
+.operator{
+    background-color:#ffd9a8;
+}
+
+.operator:hover{
+    background-color:#ffc97a;
+}
+
+.sama{
+    background-color:#b6f5b6;
+}
+
+.clear{
+    background-color:#ffb6b6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="kalkulator">
+
+<h3>PROGRAM KALKULATOR</h3>
+
+<input type="text" id="layar" readonly>
+
+<br>
+
+<button onclick="tekan('7')">7</button>
+<button onclick="tekan('8')">8</button>
+<button onclick="tekan('9')">9</button>
+<button class="operator" onclick="tekan('/')">/</button>
+
+<br>
+
+<button onclick="tekan('4')">4</button>
+<button onclick="tekan('5')">5</button>
+<button onclick="tekan('6')">6</button>
+<button class="operator" onclick="tekan('*')">*</button>
+
+<br>
+
+<button onclick="tekan('1')">1</button>
+<button onclick="tekan('2')">2</button>
+<button onclick="tekan('3')">3</button>
+<button class="operator" onclick="tekan('-')">-</button>
+
+<br>
+
+<button class="clear" onclick="hapus()">C</button>
+<button onclick="tekan('0')">0</button>
+<button class="sama" onclick="hitung()">=</button>
+<button class="operator" onclick="tekan('+')">+</button>
+
+</div>
+
+<script>
+
+function tekan(angka){
+    document.getElementById("layar").value += angka;
+}
+
+function hapus(){
+    document.getElementById("layar").value = "";
+}
+
+function hitung(){
+    let layar = document.getElementById("layar");
+
+    try{
+        layar.value = eval(layar.value);
+    }catch{
+        layar.value = "Error";
+    }
+}
+
+</script>
+
+</body>
+</html>
